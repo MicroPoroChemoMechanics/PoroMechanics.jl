@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>PoroMechanics.jl</title>
+  <defs>
+    <!-- squelette solide : hachures vertes sur fond vert clair -->
+    <pattern id="hachures" patternUnits="userSpaceOnUse" width="44" height="44" patternTransform="rotate(45)">
+      <rect width="44" height="44" fill="#D7EBD3"/>
+      <rect width="8" height="44" fill="#389826"/>
+    </pattern>
+    <clipPath id="vers">
+      <rect x="52" y="45" width="408" height="424" rx="48"/>
+    </clipPath>
+    <!-- contour de l'espace poreux : deux pores reliés par des cols -->
+    <path id="pores" d="M 266 30 L 266 74.9 A 12 12 0 0 0 274.89 86.49 A 73 73 0 0 1 278.33 226.5 A 12 12 0 0 0 270 237.93 L 270 279.07 A 12 12 0 0 0 278.33 290.5 A 73 73 0 0 1 272.32 431.15 A 12 12 0 0 0 263 442.85 L 263 484 L 249 484 L 249 442.85 A 12 12 0 0 0 239.68 431.15 A 73 73 0 0 1 233.67 290.5 A 12 12 0 0 0 242 279.07 L 242 237.93 A 12 12 0 0 0 233.67 226.5 A 73 73 0 0 1 237.11 86.49 A 12 12 0 0 0 246 74.9 L 246 30 Z"/>
+    <clipPath id="dans-pores">
+      <use href="#pores"/>
+    </clipPath>
+  </defs>
+  <!-- VER : matrice solide hachurée -->
+  <rect x="52" y="45" width="408" height="424" rx="48" fill="url(#hachures)"/>
+  <g clip-path="url(#vers)">
+    <!-- paroi des pores (violet), puis liquide (bleu) -->
+    <use href="#pores" fill="#4063D8" stroke="#9558B2" stroke-width="22"/>
+    <use href="#pores" fill="#4063D8"/>
+    <!-- gaz au-dessus du ménisque dans le pore supérieur -->
+    <path d="M 150 20 L 362 20 L 362 146 L 330 146 Q 256 202 182 146 L 150 146 Z" fill="#FFFFFF" clip-path="url(#dans-pores)"/>
+  </g>
+  <!-- chargement mécanique : compression latérale -->
+  <path d="M 0 222 L 91 222 L 91 177 L 197 256 L 91 335 L 91 290 L 0 290 Z" fill="#CB3C33"/>
+  <path d="M 512 222 L 421 222 L 421 177 L 315 256 L 421 335 L 421 290 L 512 290 Z" fill="#CB3C33"/>
+</svg>
